@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nos Rituels du Jour</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        #date-du-jour {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            font-weight: bold;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 15px;
+        }
+
+        .double-colonne {
+            display: flex;
+            gap: 30px;
+            justify-content: space-between;
+        }
+
+        .colonne {
+            flex: 1;
+            background: #fff;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+        }
+
+        .colonne-mamie h2 {
+            color: #e84393;
+            font-size: 2rem;
+            margin-top: 0;
+            border-bottom: 3px solid #e84393;
+            padding-bottom: 10px;
+        }
+
+        .colonne-papi h2 {
+            color: #0984e3;
+            font-size: 2rem;
+            margin-top: 0;
+            border-bottom: 3px solid #0984e3;
+            padding-bottom: 10px;
+        }
+
+        .liste-rituels {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            min-height: 100px;
+        }
+
+        .ligne-tache {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tache-btn {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #ecf0f1;
+            border: 3px solid #bdc3c7;
+            border-radius: 15px;
+            padding: 15px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            cursor: pointer;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .tache-btn.validee {
+            background-color: #2ecc71;
+            border-color: #27ae60;
+            color: white;
+        }
+
+        .btn-supprimer {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 12px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .statut {
+            font-size: 1.8rem;
+        }
+
+        .bravo-msg {
+            display: none;
+            font-size: 1.5rem;
+            color: #27ae60;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        hr {
+            margin: 40px 0 20px 0;
+            border: 0;
+            border-top: 2px dashed #bdc3c7;
+        }
+
+        .zone-ajout {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px solid #e0e0e0;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .zone-ajout h3 {
+            margin-top: 0;
+            color: #7f8c8d;
+            font-size: 1.4rem;
+        }
+
+        .select-qui {
+            width: 90%;
+            padding: 12px;
+            font-size: 1.2rem;
+            border: 2px solid #bdc3c7;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            background-color: white;
+        }
+
+        .input-tache {
+            width: 90%;
+            padding: 15px;
+            font-size: 1.3rem;
+            border: 2px solid #bdc3c7;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            box-sizing: border-box;
+        }
+
+        .btn-ajouter {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            width: 90%;
+        }
+
+        @media (max-width: 768px) {
+            .double-colonne {
+                flex-direction: column;
+                gap: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="date-du-jour">Chargement...</div>
+
+        <div class="double-colonne">
+            
+            <!-- Pour Mamie -->
+            <div class="colonne colonne-mamie">
+                <h2>Pour Mamie 🌸</h2>
+                <div class="liste-rituels" id="liste-mamie"></div>
+                <div class="bravo-msg" id="bravo-mamie">🎉 Bravo Mamie ! ❤️</div>
+            </div>
+
+            <!-- Pour Papi -->
+            <div class="colonne colonne-papi">
+                <h2>Pour Papi 💎</h2>
+                <div class="liste-rituels" id="liste-papi"></div>
+                <div class="bravo-msg" id="bravo-papi">🎉 Bravo Papi ! ❤️</div>
+            </div>
+
+        </div>
+
+        <hr>
+
+        <div class="zone-ajout">
+            <h3>Ajouter une tâche</h3>
+            <select id="choix-personne" class="select-qui">
+                <option value="mamie">Pour Mamie 🌸</option>
+                <option value="papi">Pour Papi 💎</option>
+            </select>
+            <input type="text" id="nouvelle-tache-input" class="input-tache" placeholder="Ex: Arroser les fleurs 🪴">
+            <button onclick="ajouterNouvelleTache()" class="btn-ajouter">Ajouter à la liste</button>
+        </div>
+    </div>
+
+    <script>
+        let rituelsMamie = JSON.parse(localStorage.getItem('rituels_mamie')) || [
+            { texte: "Prendre les médicaments 💊", validee: false },
+            { texte: "Boire un litre d'eau 💧", validee: false }
+        ];
+
+        let rituelsPapi = JSON.parse(localStorage.getItem('rituels_papi')) || [
+            { texte: "Boire un litre d'eau 💧", validee: false }
+        ];
+
+        // Forcer le nettoyage au premier démarrage pour installer l'eau automatiquement
+        if (rituelsPapi.length === 0 || !localStorage.getItem('rituels_papi')) {
+            rituelsPapi = [{ texte: "Boire un litre d'eau 💧", validee: false }];
+            localStorage.setItem('rituels_papi', JSON.stringify(rituelsPapi));
+        }
+
+        function afficherDate() {
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const aujourdhui = new Date().toLocaleDateString('fr-FR', options);
+            document.getElementById('date-du-jour').innerText = aujourdhui;
+        }
+
+        function genererInterfaceColonne(qui, listeDonnees, conteneurId) {
+            const conteneur = document.getElementById(conteneurId);
+            conteneur.innerHTML = "";
+
+            listeDonnees.forEach((rituel, index) => {
+                const ligne = document.createElement('div');
+                ligne.className = 'ligne-tache';
+
+                const bouton = document.createElement('div');
+                bouton.className = 'tache-btn';
+                if (rituel.validee) bouton.classList.add('validee');
+                
+                bouton.innerHTML = `
+                    <div class="tache-texte">${rituel.texte}</div>
+                    <div class="statut">${rituel.validee ? "✅" : "⬜"}</div>
+                `;
+                bouton.addEventListener('click', () => basculerTache(qui, index));
+
+                const boutonSupprimer = document.createElement('button');
+                boutonSupprimer.className = 'btn-supprimer';
+                boutonSupprimer.innerHTML = '❌';
+                boutonSupprimer.addEventListener('click', () => supprimerTache(qui, index));
+
+                ligne.appendChild(bouton);
+                ligne.appendChild(boutonSupprimer);
+                conteneur.appendChild(ligne);
+            });
+
+            verifierBravo(qui, listeDonnees);
+        }
+
+        function rafraichirTout() {
+            genererInterfaceColonne('mamie', rituelsMamie, 'liste-mamie');
+            // FIX : Changement de 'liste-papy' en 'liste-papi' pour correspondre au HTML
+            genererInterfaceColonne('papi', rituelsPapi, 'liste-papi');
+        }
+
+        function basculerTache(qui, index) {
+            if (qui === 'mamie') rituelsMamie[index].validee = !rituelsMamie[index].validee;
+            else rituelsPapi[index].validee = !rituelsPapi[index].validee;
+            sauvegarderTout();
+            rafraichirTout();
+        }
+
+        function ajouterNouvelleTache() {
+            const input = document.getElementById('nouvelle-tache-input');
+            const qui = document.getElementById('choix-personne').value;
+            const texteTache = input.value.trim();
+
+            if (texteTache !== "") {
+                if (qui === 'mamie') rituelsMamie.push({ texte: texteTache, validee: false });
+                else rituelsPapi.push({ texte: texteTache, validee: false });
+                
+                sauvegarderTout();
+                rafraichirTout();
+                input.value = "";
+            }
+        }
+
+        function supprimerTache(qui, index) {
+            if (qui === 'mamie') rituelsMamie.splice(index, 1);
+            else rituelsPapi.splice(index, 1);
+            sauvegarderTout();
+            rafraichirTout();
+        }
+
+        function sauvegarderTout() {
+            localStorage.setItem('rituels_mamie', JSON.stringify(rituelsMamie));
+            localStorage.setItem('rituels_papi', JSON.stringify(rituelsPapi));
+        }
+
+        function verifierBravo(qui, listeDonnees) {
+            const messageBravo = document.getElementById(`bravo-${qui}`);
+            if (listeDonnees.length > 0 && listeDonnees.every(t => t.validee)) {
+                messageBravo.style.display = "block";
+            } else {
+                messageBravo.style.display = "none";
+            }
+        }
+
+        // Démarrage
+        afficherDate();
+        rafraichirTout();
+    </script>
+</body>
+</html>
